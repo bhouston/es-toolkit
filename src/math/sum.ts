@@ -14,7 +14,7 @@
  * @ensures single: implies(nums.length === 1 && !Number.isNaN(nums[0]), result === nums[0])
  */
 export function sum(nums: readonly number[]): number {
-  let result: number = 0;
+  let result = 0;
 
   /**
    * @invariant 0 <= i && i <= nums.length

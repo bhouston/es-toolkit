@@ -18,7 +18,7 @@
  * @ensures single: implies(items.length === 1 && !Number.isNaN(getValue(items[0], 0)), result === getValue(items[0], 0))
  */
 export function sumBy<T>(items: readonly T[], getValue: (element: T, index: number) => number): number {
-  let result: number = 0;
+  let result = 0;
 
   /**
    * @invariant 0 <= i && i <= items.length

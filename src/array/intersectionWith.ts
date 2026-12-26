@@ -31,6 +31,9 @@
  * const areItemsEqual = (a, b) => a.id === b;
  * const result = intersectionWith(array1, array2, areItemsEqual);
  * // result will be [{ id: 2, name: 'amy' }] since this element has a matching id that is equal to seconds array's element.
+ * @pure areItemsEqual
+ * @ensures short: result.length <= firstArr.length
+ * @ensures some: result.every((x) => secondArr.some((y) => areItemsEqual(x, y)))
  */
 export function intersectionWith<T, U>(
   firstArr: readonly T[],

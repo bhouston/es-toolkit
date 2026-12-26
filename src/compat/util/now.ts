@@ -12,6 +12,7 @@
  * // Some time-consuming operation
  * const endTime = now();
  * console.log(`Operation took ${endTime - startTime} milliseconds`);
+ * @ensures whole: Number.isInteger(result)
  */
 export function now(): number {
   return Date.now();

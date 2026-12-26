@@ -90,6 +90,8 @@ export function tail<T>(arr: readonly T[]): T[];
  * const arr3 = [];
  * const result3 = tail(arr3);
  * // result3 will be []
+ * @ensures len: result.length === (arr.length === 0 ? 0 : arr.length - 1)
+ * @ensures first: implies(arr.length > 1, Object.is(result[0], arr[1]))
  */
 export function tail<T>(arr: readonly T[]): T[] {
   return arr.slice(1);

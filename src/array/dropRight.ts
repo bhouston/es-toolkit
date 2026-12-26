@@ -13,6 +13,10 @@
  * const array = [1, 2, 3, 4, 5];
  * const result = dropRight(array, 2);
  * // result will be [1, 2, 3] since the last two elements are dropped.
+ * @requires Number.isInteger(itemsCount) && -4294967295 <= itemsCount && itemsCount <= 4294967295
+ * @ensures short: result.length <= arr.length
+ * @ensures all: implies(itemsCount <= 0, result.length === arr.length)
+ * @ensures one: implies(itemsCount === 1 && arr.length > 0, result.length === arr.length - 1)
  */
 export function dropRight<T>(arr: readonly T[], itemsCount: number): T[] {
   itemsCount = Math.min(-itemsCount, 0);

@@ -70,6 +70,9 @@ export function minBy<T>(
  *   ],
  *   x => x.age
  * ); // Returns: { name: 'joe', age: 26 }
+ * @pure getValue
+ * @ensures empty: implies(items.length === 0, result === undefined)
+ * @ensures one: implies(items.length === 1, Object.is(result, items[0]))
  */
 export function minBy<T>(
   items: readonly T[],
@@ -82,6 +85,10 @@ export function minBy<T>(
   let minElement = items[0];
   let min = Infinity;
 
+  /**
+   * @invariant 0 <= i && i <= items.length
+   * @invariant implies(items.length === 1, Object.is(minElement, items[0]))
+   */
   for (let i = 0; i < items.length; i++) {
     const element = items[i];
     const value = getValue(element, i, items);

@@ -66,6 +66,8 @@ export function initial<T>(arr: readonly T[]): T[];
  * const arr = [1, 2, 3, 4];
  * const result = initial(arr);
  * // result will be [1, 2, 3]
+ * @ensures len: result.length === (arr.length === 0 ? 0 : arr.length - 1)
+ * @ensures first: implies(arr.length > 1, Object.is(result[0], arr[0]))
  */
 export function initial<T>(arr: readonly T[]): T[] {
   return arr.slice(0, -1);

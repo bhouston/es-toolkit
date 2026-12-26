@@ -20,6 +20,9 @@
  * // Using index parameter
  * takeWhile([10, 20, 30, 40], (x, index) => index < 2);
  * // Returns: [10, 20]
+ * @pure shouldContinueTaking
+ * @ensures short: result.length <= arr.length
+ * @ensures stop: implies(result.length < arr.length, !shouldContinueTaking(arr[result.length], result.length, arr))
  */
 export function takeWhile<T>(
   arr: readonly T[],
@@ -27,6 +30,10 @@ export function takeWhile<T>(
 ): T[] {
   const result: T[] = [];
 
+  /**
+   * @invariant 0 <= i && i <= arr.length
+   * @invariant result.length === i
+   */
   for (let i = 0; i < arr.length; i++) {
     const item = arr[i];
     if (!shouldContinueTaking(item, i, arr)) {

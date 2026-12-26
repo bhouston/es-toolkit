@@ -25,6 +25,9 @@
  * const areItemsEqual = (a, b) => a.id === b;
  * const result = differenceWith(array1, array2, areItemsEqual);
  * // result will be [{ id: 1 }, { id: 3 }] since the element with id 2 is considered equal to the second array's element and is excluded from the result.
+ * @pure areItemsEqual
+ * @ensures short: result.length <= firstArr.length
+ * @ensures none: result.every((x) => secondArr.every((y) => !areItemsEqual(x, y)))
  */
 export function differenceWith<T, U>(
   firstArr: readonly T[],

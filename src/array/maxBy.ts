@@ -70,6 +70,9 @@ export function maxBy<T>(
  *   ],
  *   x => x.age
  * ); // Returns: { name: 'john', age: 30 }
+ * @pure getValue
+ * @ensures empty: implies(items.length === 0, result === undefined)
+ * @ensures one: implies(items.length === 1, Object.is(result, items[0]))
  */
 export function maxBy<T>(
   items: readonly T[],
@@ -82,6 +85,10 @@ export function maxBy<T>(
   let maxElement = items[0];
   let max = -Infinity;
 
+  /**
+   * @invariant 0 <= i && i <= items.length
+   * @invariant implies(items.length === 1, Object.is(maxElement, items[0]))
+   */
   for (let i = 0; i < items.length; i++) {
     const element = items[i];
     const value = getValue(element, i, items);

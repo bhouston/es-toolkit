@@ -12,6 +12,7 @@ import { sum } from './sum.ts';
  * const numbers = [1, 2, 3, 4, 5];
  * const result = mean(numbers);
  * // result will be 3
+ * @ensures empty: implies(nums.length === 0, Number.isNaN(result))
  */
 export function mean(nums: readonly number[]): number {
   return sum(nums) / nums.length;

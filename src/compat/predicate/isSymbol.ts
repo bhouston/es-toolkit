@@ -11,6 +11,7 @@
  *
  * isSymbol('abc');
  * // => false
+ * @ensures result === (typeof value === 'symbol' || value instanceof Symbol)
  */
 export function isSymbol(value: any): value is symbol {
   return typeof value === 'symbol' || value instanceof Symbol;

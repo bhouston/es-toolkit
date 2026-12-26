@@ -18,6 +18,7 @@
  * isLength(1.5); // false
  * isLength(Number.MAX_SAFE_INTEGER); // true
  * isLength(Number.MAX_SAFE_INTEGER + 1); // false
+ * @ensures exact: result === (typeof value === 'number' && Number.isInteger(value) && 0 <= value && value <= Number.MAX_SAFE_INTEGER)
  */
 export function isLength(value?: any): boolean {
   return Number.isSafeInteger(value) && (value as number) >= 0;

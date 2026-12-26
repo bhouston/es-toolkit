@@ -21,6 +21,8 @@
  * console.log(isNumber(value3)); // false
  * console.log(isNumber(value4)); // false
  *
+ * @ensures result === (typeof x === 'number')
+ * @ensures nan: implies(Number.isNaN(x), result)
  */
 export function isNumber(x: unknown): x is number {
   return typeof x === 'number';

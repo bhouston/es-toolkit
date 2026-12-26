@@ -17,6 +17,8 @@ import { isBlob } from './isBlob.ts';
  * console.log(isFile(value1)); // true
  * console.log(isFile(value2)); // false
  * console.log(isFile(value3)); // false
+ * @ensures implies(result, x instanceof File)
+ * @ensures implies(result, x instanceof Blob)
  */
 export function isFile(x: unknown): x is File {
   // Return false if File is not supported in the environment

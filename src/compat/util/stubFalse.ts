@@ -16,6 +16,9 @@ export function stubFalse(): false;
  */
 export function stubFalse(): false;
 
+/**
+ * @ensures result === false
+ */
 export function stubFalse(): false {
   return false;
 }

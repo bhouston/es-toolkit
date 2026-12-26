@@ -19,6 +19,7 @@ import { isUndefined as isUndefinedToolkit } from '../../predicate/isUndefined.t
  * console.log(isUndefined(value1)); // true
  * console.log(isUndefined(value2)); // false
  * console.log(isUndefined(value3)); // false
+ * @ensures result === (x === undefined)
  */
 export function isUndefined(x: any): x is undefined {
   return isUndefinedToolkit(x);

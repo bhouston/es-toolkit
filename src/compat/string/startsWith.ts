@@ -14,6 +14,9 @@
  * const isPrefix = startsWith('fooBar', 'abc') // returns false
  * const isPrefix = startsWith('fooBar', 'Bar', 2) // returns true
  * const isPrefix = startsWith('fooBar', 'Bar', 5) // returns false
+ * @requires position === undefined || Number.isSafeInteger(position)
+ * @ensures missing: implies(str === undefined || target === undefined, !result)
+ * @ensures fromStart: implies(str !== undefined && target !== undefined && position === undefined, result === str.startsWith(target))
  */
 export function startsWith(str?: string, target?: string, position?: number): boolean {
   if (str == null || target == null) {

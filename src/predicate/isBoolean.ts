@@ -19,6 +19,8 @@
  * console.log(isBoolean(value2)); // false
  * console.log(isBoolean(value3)); // false
  *
+ * @ensures result === (typeof x === 'boolean')
+ * @ensures implies(x === true || x === false, result)
  */
 export function isBoolean(x: unknown): x is boolean {
   return typeof x === 'boolean';

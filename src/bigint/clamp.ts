@@ -41,6 +41,11 @@ export function clamp(value: bigint, minimum: bigint, maximum: bigint): bigint;
  * @param bound1 - The upper bound when called with two arguments, otherwise the lower bound.
  * @param bound2 - The upper bound when called with three arguments.
  * @returns The clamped bigint.
+ * @ensures atMostMaximum: implies(bound2 === undefined, result <= bound1 && result <= value)
+ * @ensures atMostUpper: implies(bound2 !== undefined, result <= bound2)
+ * @ensures atLeastLower: implies(bound2 !== undefined && bound1 <= bound2, result >= bound1)
+ * @ensures unchanged: implies(bound2 === undefined ? value <= bound1 : bound1 <= value && value <= bound2, result === value)
+ * @ensures oneOfInputs: result === value || result === bound1 || result === bound2
  */
 export function clamp(value: bigint, bound1: bigint, bound2?: bigint): bigint {
   if (bound2 == null) {

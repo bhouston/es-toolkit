@@ -17,6 +17,7 @@
  * console.log(isWeakMap(value1)); // true
  * console.log(isWeakMap(value2)); // false
  * console.log(isWeakMap(value3)); // false
+ * @ensures result === (value instanceof WeakMap)
  */
 export function isWeakMap(value: unknown): value is WeakMap<WeakKey, any> {
   return value instanceof WeakMap;

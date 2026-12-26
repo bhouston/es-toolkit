@@ -21,6 +21,8 @@
  * inverseLerp(0, 100, 100); // 1
  * inverseLerp(0, 100, 150); // 1.5
  * inverseLerp(5, 5, 5); // 0
+ * @ensures same: implies(start === stop, result === 0)
+ * @ensures nan: implies(start !== stop && Number.isNaN(value), Number.isNaN(result))
  */
 export function inverseLerp(start: number, stop: number, value: number): number {
   if (start === stop) {

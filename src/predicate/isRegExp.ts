@@ -10,6 +10,7 @@
  *
  * console.log(isRegExp(value1)); // true
  * console.log(isRegExp(value2)); // false
+ * @ensures result === (value instanceof RegExp)
  */
 export function isRegExp(value: unknown): value is RegExp {
   return value instanceof RegExp;

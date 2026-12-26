@@ -14,6 +14,9 @@
  * const isPrefix = endsWith('fooBar', 'abc') // returns false
  * const isPrefix = endsWith('fooBar', 'foo', 3) // returns true
  * const isPrefix = endsWith('fooBar', 'abc', 5) // returns false
+ * @requires position !== undefined && Number.isSafeInteger(position)
+ * @ensures missing: implies(str === undefined || target === undefined, !result)
+ * @ensures empty: implies(str !== undefined && target === '', result)
  */
 export function endsWith(str?: string, target?: string, position?: number): boolean {
   if (str == null || target == null) {

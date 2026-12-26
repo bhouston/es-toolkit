@@ -15,6 +15,7 @@
  * isSafeInteger(Number.MIN_SAFE_INTEGER - 1); // Returns: false
  * isSafeInteger(1n); // Returns: false
  * isSafeInteger('1'); // Returns: false
+ * @ensures result === (typeof value === 'number' && Number.isInteger(value) && Math.abs(value) <= Number.MAX_SAFE_INTEGER)
  */
 export function isSafeInteger(value: unknown): value is number {
   return Number.isSafeInteger(value);

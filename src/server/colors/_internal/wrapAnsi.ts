@@ -11,6 +11,8 @@
  * @param close - The ANSI close code (e.g. `\x1b[39m`).
  * @param text - The text to wrap.
  * @returns The wrapped text.
+ * @ensures plain: implies(!text.includes(close), result === open + text + close)
+ * @ensures framed: result.startsWith(open) && result.endsWith(close)
  */
 export function wrapAnsi(open: string, close: string, text: string): string {
   if (text.includes(close)) {

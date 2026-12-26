@@ -8,6 +8,9 @@
  * const convertedStr1 = lowerFirst('fred') // returns 'fred'
  * const convertedStr2 = lowerFirst('Fred') // returns 'fred'
  * const convertedStr3 = lowerFirst('FRED') // returns 'fRED'
+ * @ensures rest: result.endsWith(str.substring(1))
+ * @ensures empty: implies(str === '', result === '')
+ * @ensures first: implies(str.length > 0, result === str.substring(0, 1).toLowerCase() + str.substring(1))
  */
 export function lowerFirst(str: string): string {
   return str.substring(0, 1).toLowerCase() + str.substring(1);

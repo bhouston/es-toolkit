@@ -14,6 +14,9 @@
  *
  * const huge = max([9007199254740993n, 9007199254740992n]);
  * // huge will be 9007199254740993n, a value `Math.max` cannot distinguish
+ * @ensures notEmpty: nums.length > 0
+ * @ensures bound: nums.every((n) => result >= n)
+ * @ensures member: nums.includes(result)
  */
 export function max(nums: readonly bigint[]): bigint {
   if (nums.length === 0) {
@@ -22,6 +25,11 @@ export function max(nums: readonly bigint[]): bigint {
 
   let result = nums[0];
 
+  /**
+   * @invariant 1 <= i && i <= nums.length
+   * @invariant forall(0, i, (j) => result >= nums[j])
+   * @invariant nums.includes(result)
+   */
   for (let i = 1; i < nums.length; i++) {
     if (nums[i] > result) {
       result = nums[i];

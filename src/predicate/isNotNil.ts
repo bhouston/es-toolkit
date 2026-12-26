@@ -13,6 +13,7 @@
  * // Here the type of `result` is number[]
  * const result = arr.filter(isNotNil);
  * // result will be [1, 3]
+ * @ensures result === (x !== null && x !== undefined)
  */
 export function isNotNil<T>(x: T | null | undefined): x is T {
   return x != null;

@@ -17,6 +17,7 @@
  * console.log(isNull(value1)); // true
  * console.log(isNull(value2)); // false
  * console.log(isNull(value3)); // false
+ * @ensures result === (x === null)
  */
 export function isNull(x: unknown): x is null {
   return x === null;

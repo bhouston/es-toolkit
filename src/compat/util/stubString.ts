@@ -7,6 +7,9 @@
  */
 export function stubString(): string;
 
+/**
+ * @ensures result === ''
+ */
 export function stubString(): string {
   return '';
 }

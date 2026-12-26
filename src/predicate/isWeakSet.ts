@@ -17,6 +17,7 @@
  * console.log(isWeakSet(value1)); // true
  * console.log(isWeakSet(value2)); // false
  * console.log(isWeakSet(value3)); // false
+ * @ensures result === (value instanceof WeakSet)
  */
 export function isWeakSet(value: unknown): value is WeakSet<WeakKey> {
   return value instanceof WeakSet;

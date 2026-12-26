@@ -8,6 +8,7 @@
  * isNull(null); // true
  * isNull(undefined); // false
  * isNull(0); // false
+ * @ensures result === (value === null)
  */
 export function isNull(value: any): value is null {
   return value === null;

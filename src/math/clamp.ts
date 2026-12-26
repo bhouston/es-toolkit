@@ -46,6 +46,12 @@ export function clamp(value: number, minimum: number, maximum: number): number;
  * const result2 = clamp(10, 5, 15); // result2 will be 10, as it is within the bounds 5 and 15
  * const result3 = clamp(2, 5, 15); // result3 will be 5, as 2 is clamped to the lower bound 5
  * const result4 = clamp(20, 5, 15); // result4 will be 15, as 20 is clamped to the upper bound 15
+ * @ensures nan: implies(Number.isNaN(value) || Number.isNaN(bound1) || bound2 !== undefined && Number.isNaN(bound2), Number.isNaN(result))
+ * @ensures atMostMaximum: implies(bound2 === undefined && !Number.isNaN(value) && !Number.isNaN(bound1), result <= bound1 && result <= value)
+ * @ensures atMostUpper: implies(bound2 !== undefined && !Number.isNaN(value) && !Number.isNaN(bound1) && !Number.isNaN(bound2), result <= bound2)
+ * @ensures atLeastLower: implies(bound2 !== undefined && bound1 <= bound2 && !Number.isNaN(value), result >= bound1)
+ * @ensures unchanged: implies(bound2 === undefined ? value <= bound1 : bound1 <= value && value <= bound2, result === value)
+ * @ensures oneOfInputs: result === value || result === bound1 || result === bound2 || Number.isNaN(result)
  */
 export function clamp(value: number, bound1: number, bound2?: number): number {
   if (bound2 == null) {

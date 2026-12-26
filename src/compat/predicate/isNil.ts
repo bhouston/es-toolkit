@@ -16,6 +16,7 @@
  * const result1 = isNil(value1); // true
  * const result2 = isNil(value2); // true
  * const result3 = isNil(value3); // false
+ * @ensures result === (x === null || x === undefined)
  */
 export function isNil(x: any): x is null | undefined {
   return x == null;

@@ -12,6 +12,7 @@ import { isRegExp as isRegExpToolkit } from '../../predicate/isRegExp.ts';
  *
  * console.log(isRegExp(value1)); // true
  * console.log(isRegExp(value2)); // false
+ * @ensures result === (value instanceof RegExp)
  */
 export function isRegExp(value?: any): value is RegExp {
   return isRegExpToolkit(value);

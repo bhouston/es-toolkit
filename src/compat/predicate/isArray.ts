@@ -62,6 +62,7 @@ export function isArray<T>(value?: any): value is any[];
  * console.log(isArray(value1)); // true
  * console.log(isArray(value2)); // false
  * console.log(isArray(value3)); // false
+ * @ensures result === Array.isArray(value)
  */
 export function isArray(value?: any): value is any[] {
   return Array.isArray(value);

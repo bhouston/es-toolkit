@@ -14,6 +14,7 @@
  * console.log(isSet(value1)); // true
  * console.log(isSet(value2)); // false
  * console.log(isSet(value3)); // false
+ * @ensures result === (value instanceof Set)
  */
 
 export function isSet(value: unknown): value is Set<any> {

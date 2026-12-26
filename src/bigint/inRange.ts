@@ -42,6 +42,9 @@ export function inRange(value: bigint, minimum: bigint, maximum: bigint): boolea
  * @param maximum - The exclusive upper bound when called with three arguments.
  * @returns `true` if the bigint is within the range, `false` otherwise.
  * @throws {Error} If the minimum is greater than or equal to the maximum.
+ * @ensures upTo: implies(maximum === undefined, result === (0n <= value && value < minimum))
+ * @ensures between: implies(maximum !== undefined, result === (minimum <= value && value < maximum))
+ * @ensures rejected: maximum === undefined ? minimum > 0n : minimum < maximum
  */
 export function inRange(value: bigint, minimum: bigint, maximum?: bigint): boolean {
   if (maximum == null) {

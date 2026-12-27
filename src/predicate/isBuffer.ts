@@ -20,7 +20,6 @@ import { globalThis } from '../_internal/globalThis.ts';
  * console.log(isBuffer(notBuffer)); // false
  */
 export function isBuffer(x: unknown): boolean {
-  // eslint-disable-next-line
-  // @ts-ignore
-  return typeof globalThis.Buffer !== 'undefined' && globalThis.Buffer.isBuffer(x);
+  const { Buffer } = globalThis as { Buffer?: { isBuffer(value: unknown): boolean } };
+  return typeof Buffer !== 'undefined' && Buffer.isBuffer(x);
 }

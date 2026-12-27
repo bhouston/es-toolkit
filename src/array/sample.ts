@@ -11,6 +11,8 @@
  * const array = [1, 2, 3, 4, 5];
  * const randomElement = sample(array);
  * // randomElement will be one of the elements from the array, selected randomly.
+ * @requires arr.length > 0
+ * @ensures element: arr.includes(result)
  */
 export function sample<T>(arr: readonly T[]): T {
   const randomIndex = Math.floor(Math.random() * arr.length);

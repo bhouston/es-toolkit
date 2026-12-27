@@ -52,6 +52,10 @@ export function rangeRight(start: bigint, end: bigint, step: bigint): bigint[];
  * @param step - The amount to increment by. Must not be `0n`.
  * @returns An array of bigints.
  * @throws {Error} If `step` is `0n`.
+ * @requires -500000000n <= start && start <= 500000000n
+ * @requires end === undefined || (-500000000n <= end && end <= 500000000n)
+ * @ensures notZero: step !== 0n
+ * @ensures none: implies(start === end, result.length === 0)
  */
 export function rangeRight(start: bigint, end?: bigint, step = 1n): bigint[] {
   if (end == null) {
@@ -64,10 +68,19 @@ export function rangeRight(start: bigint, end?: bigint, step = 1n): bigint[] {
   }
 
   const length = bigIntRangeLength(start, end, step);
-  const result = new Array<bigint>(length);
+  if (!(length <= 4294967295)) {
+    throw new RangeError('Invalid array length');
+  }
 
-  for (let i = 0; i < length; i++) {
-    result[i] = start + BigInt(length - i - 1) * step;
+  const result: bigint[] = [];
+
+  /**
+   * @invariant 0 <= i && i <= 4294967295 && result.length === i
+   * @invariant implies(length === 0, i === 0)
+   * @decreases 4294967296n - BigInt(i)
+   */
+  for (let i = 0; i < length && i < 4294967295; i++) {
+    result.push(start + (BigInt(length) - 1n - BigInt(i)) * step);
   }
 
   return result;

@@ -53,6 +53,7 @@ export function rangeRight(start: number, end: number, step: number): number[];
  * @example
  * // Returns [-3, -2, -1, 0]
  * rangeRight(0, -4, -1);
+ * @ensures whole: Number.isInteger(step) && step !== 0
  */
 export function rangeRight(start: number, end?: number, step = 1): number[] {
   if (end == null) {
@@ -65,10 +66,18 @@ export function rangeRight(start: number, end?: number, step = 1): number[] {
   }
 
   const length = Math.max(Math.ceil((end - start) / step), 0);
-  const result = new Array(length);
+  if (!(length <= 4294967295)) {
+    throw new RangeError('Invalid array length');
+  }
 
-  for (let i = 0; i < length; i++) {
-    result[i] = start + (length - i - 1) * step;
+  const result: number[] = [];
+
+  /**
+   * @invariant 0 <= i && i <= 4294967295 && result.length === i
+   * @decreases 4294967296n - BigInt(i)
+   */
+  for (let i = 0; i < length && i < 4294967295; i++) {
+    result.push(start + (length - i - 1) * step);
   }
 
   return result;

@@ -17,6 +17,8 @@
  *
  * const result2 = some(set, (value) => value > 5);
  * // result2 will be: false
+ * @pure doesMatch
+ * @ensures result === [...set].some((value) => doesMatch(value, value, set))
  */
 export function some<T>(set: Set<T>, doesMatch: (value: T, value2: T, set: Set<T>) => boolean): boolean {
   for (const value of set) {

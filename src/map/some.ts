@@ -22,6 +22,8 @@
  *
  * const result2 = some(map, (value) => value > 5);
  * // result2 will be: false
+ * @pure doesMatch
+ * @ensures result === [...map].some(([key, value]) => doesMatch(value, key, map))
  */
 export function some<K, V>(map: Map<K, V>, doesMatch: (value: V, key: K, map: Map<K, V>) => boolean): boolean {
   for (const [key, value] of map) {

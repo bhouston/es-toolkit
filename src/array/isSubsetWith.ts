@@ -1,5 +1,3 @@
-import { differenceWith } from './differenceWith.ts';
-
 /**
  * Checks if the `subset` array is entirely contained within the `superset` array based on a custom equality function.
  *
@@ -29,11 +27,19 @@ import { differenceWith } from './differenceWith.ts';
  * const areItemsEqual = (a, b) => a.id === b.id;
  * isSubsetWith(superset, subset, areItemsEqual); // false
  * ```
+ * @pure areItemsEqual
+ * @ensures result === subset.every((x) => superset.some((y) => areItemsEqual(x, y)))
  */
 export function isSubsetWith<T>(
   superset: readonly T[],
   subset: readonly T[],
   areItemsEqual: (x: T, y: T) => boolean
 ): boolean {
-  return differenceWith(subset, superset, areItemsEqual).length === 0;
+  const difference = subset.filter(item => {
+    return superset.every(other => {
+      return !areItemsEqual(item, other);
+    });
+  });
+
+  return difference.length === 0;
 }

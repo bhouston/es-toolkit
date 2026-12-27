@@ -1,5 +1,3 @@
-import { uniqWith } from './uniqWith.ts';
-
 /**
  * Creates an array of unique values from two given arrays based on a custom equality function.
  *
@@ -19,11 +17,41 @@ import { uniqWith } from './uniqWith.ts';
  * const areItemsEqual = (a, b) => a.id === b.id;
  * const result = unionWith(array1, array2, areItemsEqual);
  * // result will be [{ id: 1 }, { id: 2 }, { id: 3 }] since { id: 2 } is considered equal in both arrays
+ * @pure areItemsEqual
+ * @requires arr1.length + arr2.length <= 4294967295
+ * @ensures short: result.length <= arr1.length + arr2.length
+ * @ensures some: implies(arr1.length + arr2.length > 0, result.length > 0)
  */
 export function unionWith<T>(
   arr1: readonly T[],
   arr2: readonly T[],
   areItemsEqual: (item1: T, item2: T) => boolean
 ): T[] {
-  return uniqWith(arr1.concat(arr2), areItemsEqual);
+  const result: T[] = [];
+
+  /**
+   * @invariant 0 <= i && i <= arr1.length && result.length <= i
+   * @invariant implies(i > 0, result.length > 0)
+   */
+  for (let i = 0; i < arr1.length; i++) {
+    const item = arr1[i];
+
+    if (result.every(v => !areItemsEqual(v, item))) {
+      result.push(item);
+    }
+  }
+
+  /**
+   * @invariant 0 <= i && i <= arr2.length && result.length <= arr1.length + i
+   * @invariant implies(arr1.length + i > 0, result.length > 0)
+   */
+  for (let i = 0; i < arr2.length; i++) {
+    const item = arr2[i];
+
+    if (result.every(v => !areItemsEqual(v, item))) {
+      result.push(item);
+    }
+  }
+
+  return result;
 }

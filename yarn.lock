@@ -2393,6 +2393,12 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@es-toolkit/compile-function@workspace:*, @es-toolkit/compile-function@workspace:internal/compile-function":
+  version: 0.0.0-use.local
+  resolution: "@es-toolkit/compile-function@workspace:internal/compile-function"
+  languageName: unknown
+  linkType: soft
+
 "@esbuild/aix-ppc64@npm:0.21.5":
   version: 0.21.5
   resolution: "@esbuild/aix-ppc64@npm:0.21.5"
@@ -8594,6 +8600,7 @@ __metadata:
     "@arethetypeswrong/cli": "npm:^0.15.3"
     "@changesets/changelog-github": "npm:^0.5.0"
     "@changesets/cli": "npm:^2.27.1"
+    "@es-toolkit/compile-function": "workspace:*"
     "@fixture-kit/core": "npm:^1.1.0"
     "@types/broken-link-checker": "npm:0.7.3"
     "@types/jscodeshift": "npm:^0.12.0"

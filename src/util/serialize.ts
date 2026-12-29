@@ -90,6 +90,8 @@ function serializeValue(value: unknown, refs: Map<object, string>): string {
  *
  * @example
  * serializeString('abc'); // "'abc'"
+ * @ensures result.length === value.length + 2
+ * @ensures result.startsWith("'") && result.endsWith("'")
  */
 function serializeString(value: string): string {
   return `'${value}'`;
@@ -109,6 +111,10 @@ function serializeString(value: string): string {
  * serializeNumber(-0); // "0"
  * serializeNumber(NaN); // "NaN"
  * serializeNumber(Infinity); // "Infinity"
+ * @requires Number.isSafeInteger(value)
+ * @ensures result.length > 0
+ * @ensures result.startsWith('-') === (value < 0)
+ * @ensures implies(value === 0, result === '0')
  */
 function serializeNumber(value: number): string {
   return String(value);
@@ -122,6 +128,8 @@ function serializeNumber(value: number): string {
  *
  * @example
  * serializeBigInt(123n); // "123n"
+ * @ensures result.endsWith('n')
+ * @ensures result.length >= 2
  */
 function serializeBigInt(value: bigint): string {
   return `${value}n`;
@@ -391,6 +399,11 @@ const STRING_RANK = 0;
 const NUMERIC_RANK = 1;
 const OTHER_RANK = 2;
 
+/**
+ * @ensures (result === 0) === (typeof value === 'string')
+ * @ensures (result === 1) === (typeof value === 'number' || typeof value === 'bigint')
+ * @ensures result === 0 || result === 1 || result === 2
+ */
 function getTypeRank(value: unknown): number {
   switch (typeof value) {
     case 'string': {
@@ -406,6 +419,10 @@ function getTypeRank(value: unknown): number {
   }
 }
 
+/**
+ * @ensures (result === 0) === (a === b)
+ * @ensures result === -1 || result === 0 || result === 1
+ */
 function compareStrings(a: string, b: string): number {
   if (a === b) {
     return 0;

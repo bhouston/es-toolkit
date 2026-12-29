@@ -24,6 +24,7 @@ import { eq } from '../compat/util/eq.ts';
  *
  * const result2 = hasValue(map, 5);
  * // result2 will be: false
+ * @ensures implies(map.size === 0, !result)
  */
 export function hasValue<K, V>(map: Map<K, V>, searchElement: V): boolean {
   for (const value of map.values()) {

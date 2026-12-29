@@ -111,6 +111,10 @@ export function truncate(string?: string, options?: TruncateOptions): string {
   return base + omission;
 }
 
+/**
+ * @ensures implies(length === undefined || length <= 0, result === 0)
+ * @ensures implies(length !== undefined && length > 0, result === length)
+ */
 function parseLength(length: number | undefined) {
   if (length == null) {
     return 0;

@@ -5892,15 +5892,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@verifyscript/core@npm:0.0.20":
-  version: 0.0.20
-  resolution: "@verifyscript/core@npm:0.0.20"
+"@verifyscript/core@npm:0.0.21":
+  version: 0.0.21
+  resolution: "@verifyscript/core@npm:0.0.21"
   dependencies:
     "@eslint-community/regexpp": "npm:^4.12.4"
     refa: "npm:^0.12.1"
     typescript: "npm:~6.0.3"
     z3-solver: "npm:^5.5.0"
-  checksum: 10c0/a83b2c05bb6dc61e4565dad757e6f1728d619c0176ad25faff3d684a8f4d4f352ac96f57cd8648937de92ca9118683c620f9a1ad0ae874cdd8baaaba7489923d
+  checksum: 10c0/e5e6d2ad86fae0e8a9c6b78da47bd4acdfd44e0ca3c06b77b092f2418f488553a8ab1160d05611c86cbdf71d47237dc7d843432acf644f078eecc2e2152970e3
   languageName: node
   linkType: hard
 
@@ -8725,7 +8725,7 @@ __metadata:
     tsx: "npm:^4.19.0"
     typescript: "npm:^5.8.2"
     vercel: "npm:^54.4.1"
-    verifyscript: "npm:0.0.20"
+    verifyscript: "npm:0.0.21"
     vitest: "npm:^4.1.10"
   dependenciesMeta:
     vitepress-plugin-sandpack@1.1.4:
@@ -16279,19 +16279,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"verifyscript@npm:0.0.20":
-  version: 0.0.20
-  resolution: "verifyscript@npm:0.0.20"
+"verifyscript@npm:0.0.21":
+  version: 0.0.21
+  resolution: "verifyscript@npm:0.0.21"
   dependencies:
     "@clidoc/core": "npm:^1.1.3"
     "@clidoc/yargs": "npm:^1.1.3"
-    "@verifyscript/core": "npm:0.0.20"
+    "@verifyscript/core": "npm:0.0.21"
     yargs: "npm:^18.0.0"
-    yargs-file-commands: "npm:^2.1.1"
+    yargs-file-commands: "npm:^2.1.2"
   bin:
     verifyscript: ./dist/cli.js
     vsc: ./dist/cli.js
-  checksum: 10c0/88aa21fb3e55e8b9cd421299bb1c7edf8aae231d3631ce2c83ff29595bf9f937379000bb2c90564012cefcd87d4fefce75667e6960033313c419312e8355a35d
+  checksum: 10c0/e8fe3dd609662497345ca04675c79cffb9f0ae09a719b1e75a3897f3e7a1759596ee069184dbf656a4f0c108b83484fcddc58c4af830fc4f53df993e82e7a86b
   languageName: node
   linkType: hard
 
@@ -17002,12 +17002,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yargs-file-commands@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "yargs-file-commands@npm:2.1.1"
+"yargs-file-commands@npm:^2.1.2":
+  version: 2.1.2
+  resolution: "yargs-file-commands@npm:2.1.2"
   peerDependencies:
     yargs: ^18.0.0
-  checksum: 10c0/015bfcbeb6d97133133922abb277956998b368c4672a4b6d90311c2c50b9721e217403cb50e99ef9e003d862fe2ab72cd366b9e23e10cdc9c9fe85cbb0277897
+  checksum: 10c0/9b1fdeafccf3cd49d1eb241b9030a350ce295c7b7f9f01d6956c511f77d0822c4e822d70928bde43faa23e3cb8634484c677741104339882df29f759697c347f
   languageName: node
   linkType: hard
 

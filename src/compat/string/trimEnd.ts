@@ -57,6 +57,10 @@ export function trimEnd(str?: string, chars?: string | number, guard?: object): 
 
 // A copy of `trimEnd` from `es-toolkit/string` that does not rely on `String.prototype.trimEnd`,
 // which is not available on ES2015 engines. `\s` matches the same characters as the native method.
+/**
+ * @ensures result.length <= str.length
+ * @ensures implies(chars !== undefined && chars.length === 0, result === str)
+ */
 function trimEndImpl(str: string, chars?: string[]): string {
   let endIndex = str.length;
 
@@ -65,6 +69,10 @@ function trimEndImpl(str: string, chars?: string[]): string {
       endIndex--;
     }
   } else {
+    /**
+     * @invariant 0 <= endIndex && endIndex <= str.length
+     * @invariant implies(chars !== undefined && chars.length === 0, endIndex === str.length)
+     */
     while (endIndex > 0 && chars.includes(str[endIndex - 1])) {
       endIndex--;
     }

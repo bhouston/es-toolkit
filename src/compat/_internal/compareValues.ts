@@ -1,3 +1,9 @@
+/**
+ * @ensures implies(typeof a === 'symbol', result === 1)
+ * @ensures implies(a === null, result === 2)
+ * @ensures implies(a === undefined, result === 3)
+ * @ensures implies(typeof a === 'number' && Number.isNaN(a), result === 4)
+ */
 function getPriority(a: unknown): 0 | 1 | 2 | 3 | 4 {
   if (typeof a === 'symbol') {
     return 1;

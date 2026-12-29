@@ -103,10 +103,23 @@ function deburrChar(char: string): string {
   return result;
 }
 
+/**
+ * @ensures implies(result, code >= 192 && code <= 8491)
+ * @ensures implies(code >= 192 && code <= 563, result)
+ * @ensures implies(code >= 7680 && code <= 7929, result)
+ * @ensures implies(code === 8490 || code === 8491, result)
+ * @ensures implies(code >= 768 && code <= 879, !result)
+ */
 function isLatinLetter(code: number): boolean {
   return (code >= 0xc0 && code <= 0x233) || (code >= 0x1e00 && code <= 0x1ef9) || code === 0x212a || code === 0x212b;
 }
 
+/**
+ * @ensures implies(result, code >= 768 && code <= 65071)
+ * @ensures implies(code >= 768 && code <= 879, result)
+ * @ensures implies(code >= 8400 && code <= 8447, result)
+ * @ensures implies(code >= 65056 && code <= 65071, result)
+ */
 function isCombiningMark(code: number): boolean {
   return (
     // Combining Diacritical Marks

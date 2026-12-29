@@ -1,5 +1,11 @@
 // Weight used to push `NaN`, `null` and `undefined` after other values when sorting,
 // in the order `NaN` < `null` < `undefined`.
+/**
+ * @ensures result >= 0 && result <= 3
+ * @ensures implies(Number.isNaN(value), result === 1)
+ * @ensures implies(value === null, result === 2)
+ * @ensures implies(value === undefined, result === 3)
+ */
 function nullishRank(value: any): number {
   if (Number.isNaN(value)) {
     return 1;

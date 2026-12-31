@@ -19,6 +19,8 @@ import { median } from './median.ts';
  * medianBy([{ a: 1 }, { a: 2 }, { a: 3 }, { a: 4 }, { a: 5 }], x => x.a); // Returns: 3
  * medianBy([{ a: 1 }, { a: 2 }, { a: 3 }, { a: 4 }], x => x.a); // Returns: 2.5
  * medianBy([], x => x.a); // Returns: NaN
+ * @pure getValue
+ * @ensures empty: implies(items.length === 0, Number.isNaN(result))
  */
 export function medianBy<T>(items: readonly T[], getValue: (element: T) => number): number {
   const nums = items.map(x => getValue(x));

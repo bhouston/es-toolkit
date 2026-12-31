@@ -12,6 +12,7 @@ import { trimStart } from './trimStart.ts';
  * trim("  hello  "); // "hello"
  * trim("--hello--", "-"); // "hello"
  * trim("##hello##", ["#", "o"]); // "hell"
+ * @ensures shorter: result.length <= str.length
  */
 export function trim(str: string, chars?: string | string[]): string {
   if (chars === undefined) {

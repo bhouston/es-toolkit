@@ -13,6 +13,7 @@
  * const trimmedStr2 = trimEnd('123000', '0') // returns '123'
  * const trimmedStr3 = trimEnd('abcabcabc', 'c') // returns 'abcabcab'
  * const trimmedStr4 = trimEnd('trimmedxxx', 'x') // returns 'trimmed'
+ * @ensures shorter: result.length <= str.length
  */
 export function trimEnd(str: string, chars?: string | string[]): string {
   if (chars === undefined) {
@@ -27,12 +28,14 @@ export function trimEnd(str: string, chars?: string | string[]): string {
         throw new Error(`The 'chars' parameter should be a single character string.`);
       }
 
+      /** @invariant 0 <= endIndex && endIndex <= str.length */
       while (endIndex > 0 && str[endIndex - 1] === chars) {
         endIndex--;
       }
       break;
     }
     case 'object': {
+      /** @invariant 0 <= endIndex && endIndex <= str.length */
       while (endIndex > 0 && chars.includes(str[endIndex - 1])) {
         endIndex--;
       }

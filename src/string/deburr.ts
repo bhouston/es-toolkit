@@ -56,10 +56,17 @@ const deburrMap = new Map<string, string>([
  * // Letters of other scripts are kept as they are:
  * deburr('한국어') // returns '한국어'
  * deburr('йогурт') // returns 'йогурт'
+ * @ensures empty: implies(str === '', result === '')
+ * @ensures ascii: implies(str.length === 1 && str.charCodeAt(0) < 0x80, result === str)
  */
 export function deburr(str: string): string {
   let result = '';
 
+  /**
+   * @invariant 0 <= index && index <= str.length
+   * @invariant implies(index === 0, result === '')
+   * @invariant implies(index === 1 && str.charCodeAt(0) < 0x80, result === str[0])
+   */
   for (let index = 0; index < str.length; index++) {
     result += deburrChar(str[index]);
   }
@@ -67,6 +74,10 @@ export function deburr(str: string): string {
   return result;
 }
 
+/**
+ * @requires char.length === 1
+ * @ensures ascii: implies(char.charCodeAt(0) < 0x80, result === char)
+ */
 function deburrChar(char: string): string {
   const code = char.charCodeAt(0);
 

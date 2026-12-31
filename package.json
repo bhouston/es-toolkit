@@ -106,7 +106,7 @@
     "test": "vitest --coverage",
     "transform": "jscodeshift -t ./.scripts/tests/transform-lodash-test.ts $0 && oxfmt $0",
     "typecheck": "tsc --noEmit",
-    "verify": "vsc -p tsconfig.json"
+    "verify": "vsc"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.15.3",
@@ -138,7 +138,7 @@
     "tsx": "^4.19.0",
     "typescript": "^5.8.2",
     "vercel": "^54.4.1",
-    "verifyscript": "0.0.21",
+    "verifyscript": "0.0.24",
     "vitest": "^4.1.10"
   },
   "publishConfig": {

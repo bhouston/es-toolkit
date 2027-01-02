@@ -23,6 +23,6 @@
  * ```
  * @ensures exact: result === (typeof value === 'number' && !Number.isNaN(value) && value > -Infinity && value < Infinity)
  */
-export function isFinite(value: unknown): value is number {
+export function isFinite(value: unknown): boolean {
   return Number.isFinite(value);
 }

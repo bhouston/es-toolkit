@@ -20,7 +20,7 @@ import { isBlob } from './isBlob.ts';
  * @ensures implies(result, x instanceof File)
  * @ensures implies(result, x instanceof Blob)
  */
-export function isFile(x: unknown): x is File {
+export function isFile(x: unknown): boolean {
   // Return false if File is not supported in the environment
   if (typeof File === 'undefined') {
     return false;

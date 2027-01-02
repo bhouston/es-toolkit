@@ -21,6 +21,6 @@ import { isWeakSet as isWeakSetToolkit } from '../../predicate/isWeakSet.ts';
  * console.log(isWeakSet(value3)); // false
  * @ensures result === (value instanceof WeakSet)
  */
-export function isWeakSet(value?: any): value is WeakSet<object> {
+export function isWeakSet(value?: any): value is WeakSet<WeakKey> {
   return isWeakSetToolkit(value);
 }

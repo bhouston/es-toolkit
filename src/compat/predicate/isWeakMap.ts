@@ -21,6 +21,6 @@ import { isWeakMap as isWeakMapToolkit } from '../../predicate/isWeakMap.ts';
  * console.log(isWeakMap(value3)); // false
  * @ensures result === (value instanceof WeakMap)
  */
-export function isWeakMap(value?: any): value is WeakMap<object, any> {
+export function isWeakMap(value?: any): value is WeakMap<WeakKey, any> {
   return isWeakMapToolkit(value);
 }

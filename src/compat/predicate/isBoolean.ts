@@ -21,6 +21,6 @@
  *
  * @ensures result === (typeof value === 'boolean' || value instanceof Boolean)
  */
-export function isBoolean(value?: any): value is boolean {
+export function isBoolean(value?: any): boolean {
   return typeof value === 'boolean' || value instanceof Boolean;
 }

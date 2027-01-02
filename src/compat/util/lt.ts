@@ -12,6 +12,13 @@ import { toNumber } from './toNumber.ts';
  * lt(3, 3); // false
  * lt(3, 1); // false
  */
+/**
+ * @requires value === null || (typeof value !== 'object' && typeof value !== 'function')
+ * @requires other === null || (typeof other !== 'object' && typeof other !== 'function')
+ * @ensures implies(typeof value === 'number' && typeof other === 'number', result === (value < other))
+ * @ensures implies(typeof value === 'string' && typeof other === 'string', result === (value < other))
+ * @ensures implies(typeof value === 'symbol' || typeof other === 'symbol', !result)
+ */
 export function lt(value: any, other: any): boolean {
   if (typeof value === 'string' && typeof other === 'string') {
     return value < other;

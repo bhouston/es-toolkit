@@ -17,6 +17,8 @@ import { toNumber } from '../util/toNumber.ts';
  * const result1 = inRange(3, 5); // result1 will be true.
  * const result2 = inRange(1, 2, 5); // result2 will be false.
  * const result3 = inRange(-2, -4); // result3 will be true, the range is [-4, 0).
+ * @ensures both: implies(maximum !== undefined && Number.isFinite(minimum) && Number.isFinite(maximum), result === (value >= Math.min(minimum, maximum) && value < Math.max(minimum, maximum)))
+ * @ensures one: implies(maximum === undefined && Number.isFinite(minimum), result === (value >= Math.min(0, minimum) && value < Math.max(0, minimum)))
  */
 export function inRange(value: number, minimum: number, maximum?: number): boolean {
   minimum = toFinite(minimum);

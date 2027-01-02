@@ -13,6 +13,9 @@ import { toNumber } from './toNumber.ts';
  * toFinite('3.2'); // => 3.2
  * toFinite(Symbol.iterator); // => 0
  * toFinite(NaN); // => 0
+ * @requires value === null || (typeof value !== 'object' && typeof value !== 'function')
+ * @ensures Number.isFinite(result)
+ * @ensures implies(typeof value === 'number' && Number.isFinite(value), Object.is(result, value))
  */
 export function toFinite(value: any): number {
   if (!value) {

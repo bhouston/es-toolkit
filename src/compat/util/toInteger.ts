@@ -16,6 +16,9 @@ import { toFinite } from './toFinite.ts';
  * toInteger('3.2'); // => 3
  * toInteger(Symbol.iterator); // => 0
  * toInteger(NaN); // => 0
+ * @requires value === null || (typeof value !== 'object' && typeof value !== 'function')
+ * @ensures Number.isInteger(result)
+ * @ensures implies(typeof value === 'number' && Number.isInteger(value), Object.is(result, value))
  */
 export function toInteger(value: any): number {
   const finite = toFinite(value);

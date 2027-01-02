@@ -17,6 +17,6 @@
  * @ensures result === (typeof value === 'string' || value instanceof String)
  */
 
-export function isString(value?: any): value is string {
+export function isString(value?: any): boolean {
   return typeof value === 'string' || value instanceof String;
 }

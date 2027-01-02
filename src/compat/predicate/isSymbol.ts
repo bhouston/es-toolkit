@@ -13,6 +13,6 @@
  * // => false
  * @ensures result === (typeof value === 'symbol' || value instanceof Symbol)
  */
-export function isSymbol(value: any): value is symbol {
+export function isSymbol(value: any): boolean {
   return typeof value === 'symbol' || value instanceof Symbol;
 }

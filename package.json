@@ -138,7 +138,7 @@
     "tsx": "^4.19.0",
     "typescript": "^5.8.2",
     "vercel": "^54.4.1",
-    "verifyscript": "0.0.24",
+    "verifyscript": "0.0.26",
     "vitest": "^4.1.10"
   },
   "publishConfig": {

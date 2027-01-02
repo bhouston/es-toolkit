@@ -17,6 +17,8 @@
  *
  * const result2 = every(set, (value) => value > 15);
  * // result2 will be: false
+ * @pure doesMatch
+ * @ensures result === [...set].every((value) => doesMatch(value, value, set))
  */
 export function every<T>(set: Set<T>, doesMatch: (value: T, value2: T, set: Set<T>) => boolean): boolean {
   for (const value of set) {

@@ -15,12 +15,15 @@
  * const array = [1, 2, 3, 4, 5];
  * const result = dropWhile(array, x => x < 3);
  * // result will be [3, 4, 5] since elements less than 3 are dropped.
+ * @pure canContinueDropping
+ * @ensures short: result.length <= arr.length
+ * @ensures stop: implies(result.length > 0, !canContinueDropping(arr[arr.length - result.length], arr.length - result.length, arr))
  */
 export function dropWhile<T>(
   arr: readonly T[],
   canContinueDropping: (item: T, index: number, arr: readonly T[]) => boolean
 ): T[] {
-  const dropEndIndex = arr.findIndex((item, index, arr) => !canContinueDropping(item, index, arr));
+  const dropEndIndex = arr.findIndex((item, index) => !canContinueDropping(item, index, arr));
 
   if (dropEndIndex === -1) {
     return [];

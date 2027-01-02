@@ -8,6 +8,11 @@
  * @param end - The end of the range.
  * @param step - A non-zero step value.
  * @returns The number of elements in the range.
+ * @requires step !== 0n && end - start <= 1000000000n && start - end <= 1000000000n
+ * @ensures whole: Number.isInteger(result)
+ * @ensures notNegative: result >= 0
+ * @ensures empty: implies(start === end, result === 0)
+ * @ensures byOne: implies(step === 1n && end > start, BigInt(result) === end - start)
  */
 export function bigIntRangeLength(start: bigint, end: bigint, step: bigint): number {
   const difference = end - start;

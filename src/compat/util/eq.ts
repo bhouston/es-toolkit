@@ -10,6 +10,9 @@
  * eq(0, -0); // true
  * eq(NaN, NaN); // true
  * eq('a', Object('a')); // false
+ * @ensures same: implies(value === other, result)
+ * @ensures nan: implies(Number.isNaN(value) && Number.isNaN(other), result)
+ * @ensures different: implies(result, value === other || Number.isNaN(value) && Number.isNaN(other))
  */
 export function eq(value: any, other: any): boolean {
   return value === other || (Number.isNaN(value) && Number.isNaN(other));

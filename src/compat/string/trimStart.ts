@@ -57,6 +57,10 @@ export function trimStart(str?: string, chars?: string | number, guard?: object)
 
 // A copy of `trimStart` from `es-toolkit/string` that does not rely on `String.prototype.trimStart`,
 // which is not available on ES2015 engines. `\s` matches the same characters as the native method.
+/**
+ * @ensures result.length <= str.length
+ * @ensures implies(chars !== undefined && chars.length === 0, result === str)
+ */
 function trimStartImpl(str: string, chars?: string[]): string {
   let startIndex = 0;
 
@@ -65,6 +69,10 @@ function trimStartImpl(str: string, chars?: string[]): string {
       startIndex++;
     }
   } else {
+    /**
+     * @invariant 0 <= startIndex && startIndex <= str.length
+     * @invariant implies(chars !== undefined && chars.length === 0, startIndex === 0)
+     */
     while (startIndex < str.length && chars.includes(str[startIndex])) {
       startIndex++;
     }

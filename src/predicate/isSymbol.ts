@@ -20,6 +20,7 @@
  * isSymbol(123n); // false
  * isSymbol({}); // false
  * isSymbol([1, 2, 3]); // false
+ * @ensures result === (typeof value === 'symbol')
  */
 export function isSymbol(value: unknown): value is symbol {
   return typeof value === 'symbol';

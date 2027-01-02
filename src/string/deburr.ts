@@ -56,10 +56,17 @@ const deburrMap = new Map<string, string>([
  * // Letters of other scripts are kept as they are:
  * deburr('한국어') // returns '한국어'
  * deburr('йогурт') // returns 'йогурт'
+ * @ensures empty: implies(str === '', result === '')
+ * @ensures ascii: implies(str.length === 1 && str.charCodeAt(0) < 0x80, result === str)
  */
 export function deburr(str: string): string {
   let result = '';
 
+  /**
+   * @invariant 0 <= index && index <= str.length
+   * @invariant implies(index === 0, result === '')
+   * @invariant implies(index === 1 && str.charCodeAt(0) < 0x80, result === str[0])
+   */
   for (let index = 0; index < str.length; index++) {
     result += deburrChar(str[index]);
   }
@@ -67,6 +74,10 @@ export function deburr(str: string): string {
   return result;
 }
 
+/**
+ * @requires char.length === 1
+ * @ensures ascii: implies(char.charCodeAt(0) < 0x80, result === char)
+ */
 function deburrChar(char: string): string {
   const code = char.charCodeAt(0);
 
@@ -103,10 +114,23 @@ function deburrChar(char: string): string {
   return result;
 }
 
+/**
+ * @ensures implies(result, code >= 192 && code <= 8491)
+ * @ensures implies(code >= 192 && code <= 563, result)
+ * @ensures implies(code >= 7680 && code <= 7929, result)
+ * @ensures implies(code === 8490 || code === 8491, result)
+ * @ensures implies(code >= 768 && code <= 879, !result)
+ */
 function isLatinLetter(code: number): boolean {
   return (code >= 0xc0 && code <= 0x233) || (code >= 0x1e00 && code <= 0x1ef9) || code === 0x212a || code === 0x212b;
 }
 
+/**
+ * @ensures implies(result, code >= 768 && code <= 65071)
+ * @ensures implies(code >= 768 && code <= 879, result)
+ * @ensures implies(code >= 8400 && code <= 8447, result)
+ * @ensures implies(code >= 65056 && code <= 65071, result)
+ */
 function isCombiningMark(code: number): boolean {
   return (
     // Combining Diacritical Marks

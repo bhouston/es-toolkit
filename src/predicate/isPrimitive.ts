@@ -18,6 +18,8 @@
  * isPrimitive(new Map()); // false
  * isPrimitive(new Set()); // false
  * isPrimitive([1, 2, 3]); // false
+ * @ensures objects: implies(result, value === null || typeof value !== 'object' && typeof value !== 'function')
+ * @ensures scalars: implies(value === null || value === undefined || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || typeof value === 'symbol' || typeof value === 'bigint', result)
  */
 export function isPrimitive(value: unknown): value is null | undefined | string | number | boolean | symbol | bigint {
   return value == null || (typeof value !== 'object' && typeof value !== 'function');

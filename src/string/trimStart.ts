@@ -13,6 +13,8 @@
  * const trimmedStr2 = trimStart('000123', '0') // returns '123'
  * const trimmedStr3 = trimStart('abcabcabc', 'a') // returns 'bcabcabc'
  * const trimmedStr4 = trimStart('xxxtrimmed', 'x') // returns 'trimmed'
+ * @ensures end: str.endsWith(result)
+ * @ensures shorter: result.length <= str.length
  */
 export function trimStart(str: string, chars?: string | string[]): string {
   if (chars === undefined) {
@@ -27,12 +29,14 @@ export function trimStart(str: string, chars?: string | string[]): string {
         throw new Error(`The 'chars' parameter should be a single character string.`);
       }
 
+      /** @invariant 0 <= startIndex && startIndex <= str.length */
       while (startIndex < str.length && str[startIndex] === chars) {
         startIndex++;
       }
       break;
     }
     case 'object': {
+      /** @invariant 0 <= startIndex && startIndex <= str.length */
       while (startIndex < str.length && chars.includes(str[startIndex])) {
         startIndex++;
       }

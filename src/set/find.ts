@@ -18,6 +18,9 @@
  * ]);
  * const result = find(set, (value) => value.quantity > 10);
  * // result will be: { name: 'grape', quantity: 15 }
+ * @pure doesMatch
+ * @ensures none: implies(![...set].some((value) => doesMatch(value, value, set)), result === undefined)
+ * @ensures one: result === undefined || (set.has(result) && doesMatch(result, result, set))
  */
 export function find<T>(set: Set<T>, doesMatch: (value: T, value2: T, set: Set<T>) => boolean): T | undefined {
   for (const value of set) {

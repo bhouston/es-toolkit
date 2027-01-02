@@ -84,6 +84,7 @@
     "util.js"
   ],
   "workspaces": [
+    "internal/compile-function",
     "docs",
     "benchmarks",
     "tests/types",
@@ -104,12 +105,14 @@
     "prepack": "yarn build",
     "test": "vitest --coverage",
     "transform": "jscodeshift -t ./.scripts/tests/transform-lodash-test.ts $0 && oxfmt $0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "verify": "vsc"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.15.3",
     "@changesets/changelog-github": "^0.5.0",
     "@changesets/cli": "^2.27.1",
+    "@es-toolkit/compile-function": "workspace:*",
     "@fixture-kit/core": "^1.1.0",
     "@types/broken-link-checker": "0.7.3",
     "@types/jscodeshift": "^0.12.0",
@@ -135,6 +138,7 @@
     "tsx": "^4.19.0",
     "typescript": "^5.8.2",
     "vercel": "^54.4.1",
+    "verifyscript": "0.0.27",
     "vitest": "^4.1.10"
   },
   "publishConfig": {

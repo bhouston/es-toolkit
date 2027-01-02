@@ -315,6 +315,10 @@ function copyProperties<T>(
   }
 }
 
+/**
+ * @ensures implies(tag === '[object Array]' || tag === '[object Map]' || tag === '[object Set]', result)
+ * @ensures implies(tag === '[object Function]' || tag === '[object WeakMap]', !result)
+ */
 function isCloneableObject(tag: string) {
   switch (tag) {
     case argumentsTag:

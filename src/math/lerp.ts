@@ -19,6 +19,9 @@
  * lerp(0, 100, 0); // 0
  * lerp(0, 100, 1); // 100
  * lerp(0, 100, 1.5); // 150
+ * @ensures atStop: implies(fraction === 1, Object.is(result, stop))
+ * @ensures atStart: implies(fraction === 0 && Number.isFinite(start) && Number.isFinite(stop - start), result === start)
+ * @ensures nan: implies(Number.isNaN(fraction), Number.isNaN(result))
  */
 export function lerp(start: number, stop: number, fraction: number): number {
   if (fraction === 1) {

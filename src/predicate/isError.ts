@@ -10,6 +10,7 @@
  * console.log(isError('Error')); // false
  * console.log(isError({ name: 'Error', message: '' })); // false
  * ```
+ * @ensures result === (value instanceof Error)
  */
 export function isError(value: unknown): value is Error {
   return value instanceof Error;

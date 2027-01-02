@@ -15,6 +15,9 @@
  * const result3 = round(1.2345, 3); // result3 will be 1.235
  * const result4 = round(1.005, 2); // result4 will be 1.01
  * const result5 = round(1.2345, 3.1); // This will throw an error
+ * @ensures integerPrecision: Number.isInteger(precision)
+ * @ensures nan: implies(Number.isNaN(value), Number.isNaN(result))
+ * @ensures zero: implies(value === 0 && precision === 0, result === 0)
  */
 export function round(value: number, precision = 0): number {
   if (!Number.isInteger(precision)) {

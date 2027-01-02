@@ -1,7 +1,3 @@
-import { differenceWith } from './differenceWith.ts';
-import { intersectionWith } from './intersectionWith.ts';
-import { unionWith } from './unionWith.ts';
-
 /**
  * Computes the symmetric difference between two arrays using a custom equality function.
  * The symmetric difference is the set of elements which are in either of the arrays,
@@ -19,14 +15,48 @@ import { unionWith } from './unionWith.ts';
  * const areObjectsEqual = (a, b) => a.id === b.id;
  * xorWith([{ id: 1 }, { id: 2 }], [{ id: 2 }, { id: 3 }], areObjectsEqual);
  * // Returns [{ id: 1 }, { id: 3 }]
+ * @pure areElementsEqual
+ * @requires arr1.length + arr2.length <= 4294967295
+ * @ensures short: result.length <= arr1.length + arr2.length
  */
 export function xorWith<T>(
   arr1: readonly T[],
   arr2: readonly T[],
   areElementsEqual: (item1: T, item2: T) => boolean
 ): T[] {
-  const union = unionWith(arr1, arr2, areElementsEqual);
-  const intersection = intersectionWith(arr1, arr2, areElementsEqual);
+  const union: T[] = [];
 
-  return differenceWith(union, intersection, areElementsEqual);
+  /**
+   * @invariant 0 <= i && i <= arr1.length && union.length <= i
+   */
+  for (let i = 0; i < arr1.length; i++) {
+    const item = arr1[i];
+
+    if (union.every(v => !areElementsEqual(v, item))) {
+      union.push(item);
+    }
+  }
+
+  /**
+   * @invariant 0 <= i && i <= arr2.length && union.length <= arr1.length + i
+   */
+  for (let i = 0; i < arr2.length; i++) {
+    const item = arr2[i];
+
+    if (union.every(v => !areElementsEqual(v, item))) {
+      union.push(item);
+    }
+  }
+
+  const intersection = arr1.filter(item => {
+    return arr2.some(other => {
+      return areElementsEqual(item, other);
+    });
+  });
+
+  return union.filter(item => {
+    return intersection.every(other => {
+      return !areElementsEqual(item, other);
+    });
+  });
 }

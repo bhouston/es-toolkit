@@ -12,6 +12,7 @@ import { isDate as isDateToolkit } from '../../predicate/isDate.ts';
  *
  * console.log(isDate(value1)); // true
  * console.log(isDate(value2)); // false
+ * @ensures result === (value instanceof Date)
  */
 export function isDate(value?: any): value is Date {
   return isDateToolkit(value);

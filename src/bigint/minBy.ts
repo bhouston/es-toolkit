@@ -14,6 +14,9 @@
  * const accounts = [{ balance: 10n }, { balance: 30n }, { balance: 20n }];
  * const result = minBy(accounts, account => account.balance);
  * // result will be { balance: 10n }
+ * @pure getValue
+ * @requires items.length > 0
+ * @ensures member: items.some((x) => Object.is(x, result))
  */
 export function minBy<T>(items: readonly T[], getValue: (element: T, index: number, array: readonly T[]) => bigint): T {
   if (items.length === 0) {
@@ -23,6 +26,10 @@ export function minBy<T>(items: readonly T[], getValue: (element: T, index: numb
   let minElement = items[0];
   let min = getValue(items[0], 0, items);
 
+  /**
+   * @invariant 1 <= i && i <= items.length
+   * @invariant items.some((x) => Object.is(x, minElement))
+   */
   for (let i = 1; i < items.length; i++) {
     const element = items[i];
     const value = getValue(element, i, items);

@@ -10,10 +10,17 @@
  * const numbers = [1, 2, 3, 4, 5];
  * const result = sum(numbers);
  * // result will be 15
+ * @ensures empty: implies(nums.length === 0, result === 0)
+ * @ensures single: implies(nums.length === 1 && !Number.isNaN(nums[0]), result === nums[0])
  */
 export function sum(nums: readonly number[]): number {
   let result = 0;
 
+  /**
+   * @invariant 0 <= i && i <= nums.length
+   * @invariant implies(i === 0, result === 0)
+   * @invariant implies(i === 1 && !Number.isNaN(nums[0]), result === nums[0])
+   */
   for (let i = 0; i < nums.length; i++) {
     result += nums[i];
   }

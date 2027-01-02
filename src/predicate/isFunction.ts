@@ -10,6 +10,7 @@
  * isFunction(function* () {}); // true
  * isFunction(Proxy); // true
  * isFunction(Int8Array); // true
+ * @ensures result === (typeof value === 'function')
  */
 export function isFunction(value: any): value is (...args: any[]) => any {
   return typeof value === 'function';

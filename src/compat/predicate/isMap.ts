@@ -16,6 +16,7 @@ import { isMap as isMapToolKit } from '../../predicate/isMap.ts';
  * console.log(isMap(value1)); // true
  * console.log(isMap(value2)); // false
  * console.log(isMap(value3)); // false
+ * @ensures result === (value instanceof Map)
  */
 
 export function isMap(value?: any): value is Map<any, any> {

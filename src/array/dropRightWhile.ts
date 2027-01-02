@@ -15,6 +15,9 @@
  * const array = [1, 2, 3, 4, 5];
  * const result = dropRightWhile(array, x => x > 3);
  * // result will be [1, 2, 3] since elements greater than 3 are dropped from the end.
+ * @pure canContinueDropping
+ * @ensures short: result.length <= arr.length
+ * @ensures stop: implies(result.length > 0, !canContinueDropping(arr[result.length - 1], result.length - 1, arr))
  */
 export function dropRightWhile<T>(
   arr: readonly T[],

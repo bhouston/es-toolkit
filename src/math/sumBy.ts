@@ -13,10 +13,18 @@
  * @example
  * sumBy([{ a: 1 }, { a: 2 }, { a: 3 }], (x, i) => x.a * i); // Returns: 8
  * sumBy([], () => 1); // Returns: 0
+ * @pure getValue
+ * @ensures empty: implies(items.length === 0, result === 0)
+ * @ensures single: implies(items.length === 1 && !Number.isNaN(getValue(items[0], 0)), result === getValue(items[0], 0))
  */
 export function sumBy<T>(items: readonly T[], getValue: (element: T, index: number) => number): number {
   let result = 0;
 
+  /**
+   * @invariant 0 <= i && i <= items.length
+   * @invariant implies(i === 0, result === 0)
+   * @invariant implies(i === 1 && !Number.isNaN(getValue(items[0], 0)), result === getValue(items[0], 0))
+   */
   for (let i = 0; i < items.length; i++) {
     result += getValue(items[i], i);
   }

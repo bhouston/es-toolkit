@@ -10,7 +10,8 @@
  * @param key - The property key to check
  * @returns `true` if the property is unsafe to access directly, `false` otherwise
  * @internal
+ * @ensures result === (key === '__proto__')
  */
-export function isUnsafeProperty(key: PropertyKey) {
+export function isUnsafeProperty(key: unknown) {
   return key === '__proto__';
 }

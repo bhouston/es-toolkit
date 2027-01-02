@@ -13,10 +13,18 @@
  * const items = [{ balance: 10n }, { balance: 20n }, { balance: 30n }];
  * const result = sumBy(items, item => item.balance);
  * // result will be 60n
+ * @pure getValue
+ * @ensures empty: implies(items.length === 0, result === 0n)
+ * @ensures one: implies(items.length === 1, result === getValue(items[0], 0))
  */
 export function sumBy<T>(items: readonly T[], getValue: (element: T, index: number) => bigint): bigint {
   let result = 0n;
 
+  /**
+   * @invariant 0 <= i && i <= items.length
+   * @invariant implies(i === 0, result === 0n)
+   * @invariant implies(i === 1, result === getValue(items[0], 0))
+   */
   for (let i = 0; i < items.length; i++) {
     result += getValue(items[i], i);
   }

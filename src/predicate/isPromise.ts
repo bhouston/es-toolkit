@@ -14,6 +14,7 @@
  * console.log(isPromise(value1)); // true
  * console.log(isPromise(value2)); // false
  * console.log(isPromise(value3)); // false
+ * @ensures result === (value instanceof Promise)
  */
 export function isPromise(value: unknown): value is Promise<any> {
   return value instanceof Promise;

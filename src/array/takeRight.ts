@@ -18,6 +18,10 @@
  * @example
  * // Returns [1, 2, 3]
  * takeRight([1, 2, 3], 5);
+ * @requires Number.isInteger(count) && -4294967295 <= count && count <= 4294967295
+ * @ensures short: result.length <= arr.length
+ * @ensures none: implies(count <= 0, result.length === 0)
+ * @ensures one: implies(count === 1 && arr.length > 0, result.length === 1)
  */
 export function takeRight<T>(arr: readonly T[], count: number): T[] {
   if (count <= 0 || arr.length === 0) {

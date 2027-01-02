@@ -19,6 +19,9 @@
  * // Using index parameter
  * takeRightWhile([10, 20, 30, 40], (x, index) => index > 1);
  * // Returns: [30, 40]
+ * @pure shouldContinueTaking
+ * @ensures short: result.length <= arr.length
+ * @ensures stop: implies(result.length < arr.length, !shouldContinueTaking(arr[arr.length - result.length - 1], arr.length - result.length - 1, arr))
  */
 export function takeRightWhile<T>(
   arr: readonly T[],

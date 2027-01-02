@@ -13,6 +13,7 @@
  *
  * console.log(isBlob(value1)); // true
  * console.log(isBlob(value2)); // false
+ * @ensures implies(result, x instanceof Blob)
  */
 export function isBlob(x: unknown): x is Blob {
   // Return false if Blob is not supported in the environment

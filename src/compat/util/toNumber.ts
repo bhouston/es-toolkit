@@ -16,6 +16,13 @@ import { isSymbol } from '../predicate/isSymbol.ts';
  * toNumber(Symbol.iterator); // => NaN
  * toNumber(NaN); // => NaN
  */
+/**
+ * @requires value === null || (typeof value !== 'object' && typeof value !== 'function')
+ * @ensures implies(typeof value === 'number', Object.is(result, value))
+ * @ensures implies(typeof value === 'symbol' || value === undefined, Number.isNaN(result))
+ * @ensures implies(value === null || value === false, result === 0)
+ * @ensures implies(value === true, result === 1)
+ */
 export function toNumber(value: any): number {
   if (isSymbol(value)) {
     return NaN;

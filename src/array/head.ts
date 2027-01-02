@@ -46,6 +46,8 @@ export function head<T>(arr: readonly T[]): T | undefined;
  * const emptyArr: number[] = [];
  * const noElement = head(emptyArr);
  * // noElement will be undefined
+ * @requires arr.length > 0
+ * @ensures first: Object.is(result, arr[0])
  */
 export function head<T>(arr: readonly T[]): T | undefined {
   return arr[0];

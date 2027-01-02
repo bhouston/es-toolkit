@@ -67,6 +67,8 @@ export function last<T>(arr: readonly T[]): T | undefined;
  * const emptyArr: number[] = [];
  * const noElement = last(emptyArr);
  * // noElement will be undefined
+ * @requires arr.length > 0
+ * @ensures last: Object.is(result, arr[arr.length - 1])
  */
 export function last<T>(arr: readonly T[]): T | undefined {
   return arr[arr.length - 1];

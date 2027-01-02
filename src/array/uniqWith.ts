@@ -12,10 +12,18 @@
  * uniqWith([1.2, 1.5, 2.1, 3.2, 5.7, 5.3, 7.19], (a, b) => Math.abs(a - b) < 1);
  * // [1.2, 3.2, 5.7, 7.19]
  * ```
+ * @pure areItemsEqual
+ * @ensures short: result.length <= arr.length
+ * @ensures some: implies(arr.length > 0, result.length > 0)
  */
 export function uniqWith<T>(arr: readonly T[], areItemsEqual: (item1: T, item2: T) => boolean): T[] {
   const result: T[] = [];
 
+  /**
+   * @invariant 0 <= i && i <= arr.length
+   * @invariant result.length <= i
+   * @invariant implies(i > 0, result.length > 0)
+   */
   for (let i = 0; i < arr.length; i++) {
     const item = arr[i];
     const isUniq = result.every(v => !areItemsEqual(v, item));

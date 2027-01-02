@@ -8,6 +8,7 @@
  * import { escapeRegExp } from 'es-toolkit/string';
  *
  * escapeRegExp('[es-toolkit](https://es-toolkit.dev/)'); // returns '\[es-toolkit\]\(https://es-toolkit\.dev/\)'
+ * @ensures unchanged: implies(!/[\\^$.*+?()[\]{}|]/.test(str), result === str)
  */
 export function escapeRegExp(str: string): string {
   return str.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');

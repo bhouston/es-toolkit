@@ -14,6 +14,7 @@
  * console.log(isString(value1)); // true
  * console.log(isString(value2)); // false
  * console.log(isString(value3)); // false
+ * @ensures result === (typeof value === 'string' || value instanceof String)
  */
 
 export function isString(value?: any): value is string {

@@ -19,6 +19,8 @@
  * const arrayWithEvenNumberOfElements = [1, 2, 3, 4];
  * const result = median(arrayWithEvenNumberOfElements);
  * // result will be 2.5
+ * @ensures empty: implies(nums.length === 0, Number.isNaN(result))
+ * @ensures single: implies(nums.length === 1, Object.is(result, nums[0]))
  */
 export function median(nums: readonly number[]): number {
   if (nums.length === 0) {

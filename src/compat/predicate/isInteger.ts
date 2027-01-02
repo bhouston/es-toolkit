@@ -11,6 +11,9 @@
  * isInteger(Infinity); // Returns: false
  * isInteger('3'); // Returns: false
  * isInteger([]); // Returns: false
+ * @ensures onlyFinite: implies(result, typeof value === 'number' && Number.isFinite(value))
+ * @ensures safe: implies(Number.isSafeInteger(value), result)
+ * @ensures noFraction: implies(result, typeof value === 'number' && value % 1 === 0)
  */
 export function isInteger(value?: any): boolean {
   return Number.isInteger(value);

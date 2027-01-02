@@ -40,6 +40,9 @@ export function random(minimum: number, maximum: number): number;
  * const result1 = random(0, 5); // Returns a random number between 0 and 5.
  * const result2 = random(5, 0); // If the minimum is greater than the maximum, an error is thrown.
  * const result3 = random(5, 5); // If the minimum is equal to the maximum, an error is thrown.
+ * @ensures checked: maximum === undefined ? !(minimum <= 0) : !(minimum >= maximum)
+ * @ensures notNegative: implies(maximum === undefined, 0 <= result || Number.isNaN(result))
+ * @ensures unit: implies(maximum === undefined && minimum === 1, 0 <= result && result < 1)
  */
 export function random(minimum: number, maximum?: number): number {
   if (maximum == null) {

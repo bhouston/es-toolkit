@@ -22,6 +22,8 @@
  *
  * const result2 = every(map, (value) => value > 15);
  * // result2 will be: false
+ * @pure doesMatch
+ * @ensures result === [...map].every(([key, value]) => doesMatch(value, key, map))
  */
 export function every<K, V>(map: Map<K, V>, doesMatch: (value: V, key: K, map: Map<K, V>) => boolean): boolean {
   for (const [key, value] of map) {

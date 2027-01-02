@@ -19,6 +19,8 @@
  * @param close - The ANSI background close code (e.g. `\x1b[49m`).
  * @param text - The text to wrap.
  * @returns The wrapped text.
+ * @ensures plain: implies(!text.includes(close) && !text.includes('\n'), result === open + text + close)
+ * @ensures framed: result.startsWith(open) && result.endsWith(close)
  */
 export function wrapAnsiBg(open: string, close: string, text: string): string {
   if (text.includes(close)) {

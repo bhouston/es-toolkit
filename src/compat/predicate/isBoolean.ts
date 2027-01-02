@@ -19,6 +19,7 @@
  * console.log(isBoolean(value2)); // false
  * console.log(isBoolean(value3)); // false
  *
+ * @ensures result === (typeof value === 'boolean' || value instanceof Boolean)
  */
 export function isBoolean(value?: any): value is boolean {
   return typeof value === 'boolean' || value instanceof Boolean;

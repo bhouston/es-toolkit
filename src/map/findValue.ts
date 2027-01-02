@@ -19,6 +19,9 @@
  * ]);
  * const result = findValue(map, (value) => value.quantity > 10);
  * // result will be: { color: 'purple', quantity: 15 }
+ * @pure doesMatch
+ * @ensures none: implies(![...map].some(([key, value]) => doesMatch(value, key, map)), result === undefined)
+ * @ensures one: result === undefined || [...map].some(([key, value]) => Object.is(value, result) && doesMatch(value, key, map))
  */
 export function findValue<K, V>(
   map: Map<K, V>,

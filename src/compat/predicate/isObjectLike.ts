@@ -20,6 +20,7 @@
  * console.log(isObjectLike(value3)); // false
  * console.log(isObjectLike(value4)); // false
  * console.log(isObjectLike(value5)); // false
+ * @ensures exact: result === (typeof value === 'object' && value !== null)
  */
 
 export function isObjectLike(value?: any): boolean {

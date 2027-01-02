@@ -39,6 +39,9 @@ export function randomInt(minimum: number, maximum: number): number;
  * @example
  * const result = randomInt(0, 5); // result will be a random integer between 0 (inclusive) and 5 (exclusive)
  * const result2 = randomInt(5, 0); // This will throw an error
+ * @requires maximum !== undefined
+ * @ensures range: implies(maximum !== undefined, !(minimum >= maximum))
+ * @ensures whole: implies(Number.isFinite(result), Number.isInteger(result))
  */
 export function randomInt(minimum: number, maximum?: number): number {
   return Math.floor(random(minimum, maximum!));

@@ -19,6 +19,9 @@
  * ]);
  * const result = findKey(map, (value) => value.quantity > 10);
  * // result will be: 'grape'
+ * @pure doesMatch
+ * @ensures none: implies(![...map].some(([key, value]) => doesMatch(value, key, map)), result === undefined)
+ * @ensures one: result === undefined || (map.has(result) && doesMatch(map.get(result)!, result, map))
  */
 export function findKey<K, V>(map: Map<K, V>, doesMatch: (value: V, key: K, map: Map<K, V>) => boolean): K | undefined {
   let result: K | undefined = undefined;

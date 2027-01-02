@@ -40,6 +40,9 @@ export function identity<T>(value: T): T;
  */
 export function identity(): undefined;
 
+/**
+ * @ensures Object.is(result, x)
+ */
 export function identity(x?: any): any {
   return x;
 }

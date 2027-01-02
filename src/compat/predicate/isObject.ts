@@ -20,6 +20,7 @@
  * console.log(isObject(value2)); // true
  * console.log(isObject(value3)); // true
  * console.log(isObject(value4)); // false
+ * @ensures result === !(value === null || value === undefined || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || typeof value === 'symbol' || typeof value === 'bigint')
  */
 
 export function isObject(value?: any): value is object {

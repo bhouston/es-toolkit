@@ -13,7 +13,8 @@
  * @param key - The property key to check
  * @returns `true` if the property is unsafe to write to, `false` otherwise
  * @internal
+ * @ensures result === (key === '__proto__' || key === 'constructor' || key === 'prototype')
  */
-export function isUnsafeToWriteProperty(key: PropertyKey) {
+export function isUnsafeToWriteProperty(key: unknown) {
   return key === '__proto__' || key === 'constructor' || key === 'prototype';
 }

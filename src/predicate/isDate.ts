@@ -10,6 +10,7 @@
  *
  * console.log(isDate(value1)); // true
  * console.log(isDate(value2)); // false
+ * @ensures result === (value instanceof Date)
  */
 export function isDate(value: unknown): value is Date {
   return value instanceof Date;

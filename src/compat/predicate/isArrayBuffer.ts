@@ -16,6 +16,7 @@ import { isArrayBuffer as isArrayBufferToolkit } from '../../predicate/isArrayBu
  * console.log(isArrayBuffer(value1)); // true
  * console.log(isArrayBuffer(value2)); // false
  * console.log(isArrayBuffer(value3)); // false
+ * @ensures result === (value instanceof ArrayBuffer)
  */
 
 export function isArrayBuffer(value?: any): value is ArrayBuffer {

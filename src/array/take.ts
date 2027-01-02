@@ -19,6 +19,10 @@
  * @example
  * // Returns [1, 2, 3]
  * take([1, 2, 3], 5);
+ * @requires Number.isSafeInteger(count)
+ * @ensures short: result.length <= arr.length
+ * @ensures len: implies(0 <= count && count <= arr.length, result.length === count)
+ * @ensures first: implies(result.length > 0, Object.is(result[0], arr[0]))
  */
 export function take<T>(arr: readonly T[], count: number): T[] {
   return arr.slice(0, count);

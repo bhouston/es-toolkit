@@ -21,6 +21,7 @@
  *   console.log(value1.toFixed(2));
  * }
  * ```
+ * @ensures exact: result === (typeof value === 'number' && !Number.isNaN(value) && value > -Infinity && value < Infinity)
  */
 export function isFinite(value: unknown): value is number {
   return Number.isFinite(value);

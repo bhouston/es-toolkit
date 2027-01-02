@@ -1,5 +1,3 @@
-import { sumBy } from './sumBy.ts';
-
 /**
  * Calculates the average of an array of numbers when applying
  * the `getValue` function to each element.
@@ -14,7 +12,19 @@ import { sumBy } from './sumBy.ts';
  * @example
  * meanBy([{ a: 1 }, { a: 2 }, { a: 3 }], x => x.a); // Returns: 2
  * meanBy([], x => x.a); // Returns: NaN
+ * @pure getValue
+ * @ensures empty: implies(items.length === 0, Number.isNaN(result))
  */
 export function meanBy<T>(items: readonly T[], getValue: (element: T) => number): number {
-  return sumBy(items, item => getValue(item)) / items.length;
+  let sum = 0;
+
+  /**
+   * @invariant 0 <= i && i <= items.length
+   * @invariant implies(items.length === 0, sum === 0)
+   */
+  for (let i = 0; i < items.length; i++) {
+    sum += getValue(items[i]);
+  }
+
+  return sum / items.length;
 }

@@ -38,6 +38,9 @@ export function inRange(value: number, minimum: number, maximum: number): boolea
  * const result1 = inRange(3, 5); // result1 will be true.
  * const result2 = inRange(1, 2, 5); // result2 will be false.
  * const result3 = inRange(1, 5, 2); // If the minimum is greater or equal than the maximum, an error is thrown.
+ * @ensures upTo: implies(maximum === undefined, result === (0 <= value && value < minimum))
+ * @ensures between: implies(maximum !== undefined, result === (minimum <= value && value < maximum))
+ * @ensures rejected: implies(maximum === undefined, !(minimum <= 0)) && implies(maximum !== undefined, !(minimum >= maximum))
  */
 export function inRange(value: number, minimum: number, maximum?: number): boolean {
   if (maximum == null) {
